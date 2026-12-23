@@ -1,38 +1,43 @@
 # PixelDentro
 
-Cria pequenos vídeos verticais sobre o corpo humano. Explora cinco cenas, acompanha a animação fotograma a fotograma e adapta os rótulos no telemóvel ou no computador.
+Estúdio de pixel art para vídeos educativos. Explore cinco cenas, ajuste os rótulos e acompanhe a animação quadro a quadro.
 
-| Edição | Ficheiros | O que podes fazer |
-| --- | --- | --- |
-| Telemóvel | [Descarregar Mobile](https://github.com/KkamiKkami/PixelDentro/raw/refs/heads/main/PixelDentro-Mobile.zip) | Preparar o projeto com o ChatGPT, editar, pré-visualizar e guardar imagens |
-| Computador | [Descarregar PC e código-fonte](https://github.com/KkamiKkami/PixelDentro/raw/refs/heads/main/PixelDentro-PC.zip) | Editar cenas, gerar legendas SRT, processar lotes e renderizar MP4 com áudio |
+## Versão para celular
 
-## Começar no ChatGPT móvel
+Baixe [PixelDentro-Mobile.zip](./PixelDentro-Mobile.zip) e extraia os arquivos. Na página do arquivo, use o botão de download.
 
-1. Extrai o ZIP Mobile. Anexa [PixelDentro-ChatGPT.txt](https://github.com/KkamiKkami/PixelDentro/raw/refs/heads/main/PixelDentro-ChatGPT.txt) à conversa.
-2. Experimenta pedir «Cria um projeto PixelDentro sobre um corte de papel. Muda o sexto rótulo para CROSTA. Devolve apenas o JSON.»
-3. Copia a resposta. Abre o ficheiro PixelDentro-Mobile.html num navegador que execute HTML local. Cola o texto em **Importar do ChatGPT** e toca em **Abrir na prévia**.
-4. Toca num tempo para editar o rótulo correspondente. Guarda uma imagem ou exporta o JSON para continuares no PC.
+1. Anexe [PixelDentro-ChatGPT.txt](./PixelDentro-ChatGPT.txt) à conversa.
+2. Peça, por exemplo, “Crie um projeto sobre corte de papel. Troque o sexto rótulo por CROSTA e retorne apenas o JSON.”
+3. Abra PixelDentro-Mobile.html em um navegador que execute arquivos HTML locais. Cole a resposta em **Importar do ChatGPT** e toque em **Abrir na prévia**.
+4. Toque no horário de um rótulo para editar o texto. Salve um quadro em PNG ou exporte o projeto em JSON.
 
-O ChatGPT prepara o pedido. O navegador reproduz a prévia sem som. O texto do roteiro serve como nota de produção. Para alterar a geometria ou o movimento da animação, edita a cena no PC. O projeto não requer uma chave de API.
+A prévia no celular é silenciosa. O roteiro é uma nota de produção. Para alterar os desenhos e os movimentos, edite o código da cena no computador.
 
-## Produzir o vídeo no computador
+## Versão para computador
 
-Extrai PixelDentro-PC.zip e abre Studio.html para editar. Para renderizar, instala Python 3.10+, Node 22.19+ e FFmpeg com ffprobe. Guarda o JSON como pedido.json na pasta que contém reel.py e executa nessa pasta
+Baixe [PixelDentro-PC.zip](./PixelDentro-PC.zip) e extraia o pacote com o código-fonte das duas versões. Abra Studio.html para editar. No Windows, Instalar.cmd pode copiar os arquivos para a pasta PixelDentro em Documentos.
+
+Para gerar um MP4 com áudio, instale Python 3.10 ou superior, Node.js 22.19 ou superior e FFmpeg com ffprobe. Verifique se os comandos estão disponíveis no PATH. Salve o projeto como pedido.json na pasta de reel.py e execute os comandos nessa pasta.
 
 ```sh
 python -m pip install -r requirements.txt
 python reel.py pedido.json episodio --previa --render local
 ```
 
-O resultado inclui episodio/episodio.mp4, uma prévia em PNG, rótulos em SRT e os ficheiros editáveis. Usa uma pasta nova para cada exportação. O README incluído no ZIP explica o modo de lote e a alternativa HyperFrames.
+O resultado inclui episodio/episodio.mp4, uma prévia em PNG, os rótulos em SRT e os arquivos editáveis. Para processar vários pedidos, coloque os arquivos JSON na pasta pedidos e execute o comando abaixo.
 
-## Cenas
+```sh
+python reel.py pedidos episodios --lote --previa --render local
+```
 
-Corte de papel, picada de abelha, queimadura de panela, escoriação no joelho e pancada no dedo do pé. As animações comprimem o tempo e simplificam os processos biológicos para fins educativos.
+Use uma pasta de destino nova. Cada pedido gera uma subpasta. Se um pedido falhar, os outros continuam. Para usar HyperFrames, substitua local por hyperframes. Essa opção pode exigir conexão com a internet.
+
+## Cenas disponíveis
+
+Corte de papel, picada de abelha, queimadura de panela, ralado no joelho e topada no dedinho. As animações simplificam os processos biológicos para fins educativos.
 
 ## Desenvolvimento
 
-O ZIP PC contém o código-fonte completo das duas edições. Executa python testes.py e node teste-studio.cjs para verificar o motor. Para recompilar os editores, executa python studio.py e depois python mobile.py. A pasta publicacao é criada ao lado da pasta do código.
+Execute python testes.py e node teste-studio.cjs para verificar o motor. Depois de alterar uma cena, execute python contexto.py, python studio.py e python mobile.py nessa ordem. O gerador móvel cria a pasta publicacao ao lado da pasta do código.
 
-Edição derivada de código sob [licença MIT](LICENSE). Mantém o aviso de licença ao redistribuir.
+O projeto inclui código sob [licença MIT](LICENSE). Preserve o aviso de licença ao redistribuir o código.

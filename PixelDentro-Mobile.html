@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PixelDentro · Mobile</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:0 4vw 32px;background:#101519;color:#f3f5ee;font:15px system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:22px 0;border-bottom:1px solid #354048;margin-bottom:24px}b{font-size:23px;letter-spacing:-1px}i{color:#aff584;font-style:normal}small,label{font:12px monospace;letter-spacing:1px;color:#a8b7bd}main{display:grid;grid-template-columns: 1fr 1.2fr;gap:40px}section{min-width:0}canvas{display:block;width:auto;height:min(63vh,630px);max-width:100%;object-fit:contain;image-rendering:pixelated;margin:auto}figure{background:#080c10;margin:0 0 15px;border-radius:14px;overflow:hidden}input,button,textarea,select{font:inherit;color:inherit;background:#1e282f;border:1px solid #344149;border-radius:7px;padding:10px;min-width:0}button,select{cursor:pointer}button:hover,button:focus,input:focus{border-color:#aff584}button:disabled{opacity:.4}select,textarea,input{width:100%;accent-color:#aff584}select{font-size:18px;margin:8px 0 18px}textarea{resize:vertical;margin:8px 0}#rows{max-height:37vh;overflow:auto;margin:10px 0 16px}.line{padding:4px 6px 4px 0}.line button{font:13px monospace;color:#aff584}.active{background:#263d31}.bad{border-color:#ff867f}#save{background:#aff584;color:#102017;font-weight:700}#msg{min-height:22px;font-size:13px;color:#ffad90}nav{flex-wrap:wrap}output{font:14px monospace}footer{margin-top:22px;font-size:12px;color:#a8b7bd}@media(max-width:720px){main{grid-template-columns:1fr;gap:18px}canvas{height:44vh}header{margin-bottom:12px}nav button{font-size:13px}}
@@ -12,17 +12,17 @@ details{margin:0 0 15px;background:#1e282f;padding:12px;border-radius:10px}summa
 </style>
 <header><b><i>▟</i> PixelDentro</b><small>MOBILE / 02</small></header>
 <details open><summary>Importar do ChatGPT</summary>
-<textarea id="paste" rows="3" aria-label="Resposta do ChatGPT" placeholder="Cola aqui o JSON da conversa"></textarea>
+<textarea id="paste" rows="3" aria-label="Resposta do ChatGPT" placeholder="Cole aqui o JSON da conversa"></textarea>
 <nav><button id="apply">Abrir na prévia</button><button id="copy">Copiar projeto</button></nav>
 <div role="status" id="feedback"></div></details><main><section><figure><canvas id="scene" width="1080" height="1920"></canvas></figure>
-<nav><button id="play">▶ Reproduzir</button><output id="time"></output><button id="png">Guardar PNG</button></nav>
-<input id="seek" aria-label="Fotograma" type="range" min="0" value="0">
+<nav><button id="play">▶ Reproduzir</button><output id="time"></output><button id="png">Salvar PNG</button></nav>
+<input id="seek" aria-label="Quadro" type="range" min="0" value="0">
 <small>9:16 · 1080 × 1920 · PRÉVIA SEM SOM</small></section>
 <section><label for="model">01 / CENA</label><select id="model"></select>
-<label>02 / RÓTULOS · CLICA NO TEMPO PARA VER</label><div id="rows"></div>
-<label for="notes">03 / NOTAS DE PRODUÇÃO</label><textarea rows="2" id="notes" placeholder="O que queres destacar nesta cena?"></textarea>
-<nav><button id="load">Abrir JSON</button><input id="file" type="file" accept=".json" hidden><button id="reset">Repor cena</button><button id="save">Exportar JSON ↓</button></nav><div role="status" id="msg"></div>
-</section></main><footer>PixelDentro · Edição de Kami · Guarda o JSON antes de fechar. Para obter o MP4 com som, usa reel.py.</footer>
+<label>02 / RÓTULOS · CLIQUE NO TEMPO PARA VER</label><div id="rows"></div>
+<label for="notes">03 / NOTAS DE PRODUÇÃO</label><textarea rows="2" id="notes" placeholder="O que você quer destacar nesta cena?"></textarea>
+<nav><button id="load">Abrir JSON</button><input id="file" type="file" accept=".json" hidden><button id="reset">Restaurar cena</button><button id="save">Exportar JSON ↓</button></nav><div role="status" id="msg"></div>
+</section></main><footer>PixelDentro · Salve o JSON antes de fechar. Para obter o MP4 com som, use reel.py.</footer>
 <script>
 const factories={"corte-de-papel":()=>{
 const DATA={};
@@ -10711,7 +10711,7 @@ function edit(){
  engine.ROT.forEach((r,i)=>{const box=$('rows').children[i].lastChild;
  const good=valid(engine,r,box.value);box.classList.toggle('bad',!good);if(good)r.s=box.value;else ok=false});
  $('save').disabled=$('png').disabled=!ok;
- $('msg').textContent=ok?'':'Verifica os campos assinalados. Usa até 16 caracteres e respeita a largura disponível.';
+ $('msg').textContent=ok?'':'Confira os campos destacados. Use até 16 caracteres e respeite a largura disponível.';
  show(frame)
 }
 function openScene(data){
@@ -10729,7 +10729,7 @@ function openScene(data){
   div.append(jump,box);$('rows').append(div)
  });frame=0;dirty=false;edit()
 }
-const allow=()=>!dirty||confirm('Descartar alterações por guardar?');
+const allow=()=>!dirty||confirm('Descartar alterações não salvas?');
 $('model').onchange=()=>{if(allow())openScene({modelo:$('model').value});else $('model').value=current};
 $('notes').oninput=()=>dirty=true;
 $('reset').onclick=()=>{if(allow())openScene({modelo:current})};
@@ -10743,16 +10743,16 @@ $('apply').onclick=()=>{
  try{
  const raw=$('paste').value.trim().replace(/^`{3}(?:json)?\s*/i,'').replace(/\s*`{3}$/,'');
  if(!allow())return;
- openScene(JSON.parse(raw));$('feedback').textContent='Pronto. Carrega em Reproduzir.';
+ openScene(JSON.parse(raw));$('feedback').textContent='Pronto. Toque em Reproduzir.';
  }catch(err){show(frame);$('feedback').textContent='Não foi possível abrir o projeto. '+err.message}
 };
 $('copy').onclick=async()=>{
- if($('save').disabled){$('feedback').textContent='Corrige os rótulos antes de copiar.';return}
+ if($('save').disabled){$('feedback').textContent='Corrija os rótulos antes de copiar.';return}
  const rotulos={};engine.ROT.forEach((r,i)=>{if(r.s!==original[i])rotulos[i+1]=r.s});
  const txt=JSON.stringify({modelo:current,roteiro:$('notes').value,rotulos},null,2);
  $('paste').value=txt;
  try{await navigator.clipboard.writeText(txt);$('feedback').textContent='Projeto copiado.'}
- catch{ $('paste').focus();$('paste').select();$('feedback').textContent='Usa Copiar no texto selecionado.'}
+ catch{ $('paste').focus();$('paste').select();$('feedback').textContent='Selecione Copiar no texto selecionado.'}
 };
 openScene({modelo:$('model').value});
 </script></html>
