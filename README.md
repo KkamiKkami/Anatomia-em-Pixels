@@ -1,21 +1,21 @@
-# PixelDentro
+# Anatomia em Pixels
 
 Estúdio de pixel art para vídeos educativos. Explore cinco cenas, ajuste os rótulos e acompanhe a animação quadro a quadro.
 
 ## Versão para celular
 
-Baixe [PixelDentro-Mobile.zip](./PixelDentro-Mobile.zip) e extraia os arquivos. Na página do arquivo, use o botão de download.
+Baixe [Anatomia-em-Pixels-Mobile.zip](./Anatomia-em-Pixels-Mobile.zip) e extraia os arquivos. Na página do arquivo, use o botão de download.
 
-1. Anexe [PixelDentro-ChatGPT.txt](./PixelDentro-ChatGPT.txt) à conversa.
+1. Anexe [Anatomia-em-Pixels-ChatGPT.txt](./Anatomia-em-Pixels-ChatGPT.txt) à conversa.
 2. Peça, por exemplo, “Crie um projeto sobre corte de papel. Troque o sexto rótulo por CROSTA e retorne apenas o JSON.”
-3. Abra PixelDentro-Mobile.html em um navegador que execute arquivos HTML locais. Cole a resposta em **Importar do ChatGPT** e toque em **Abrir na prévia**.
+3. Abra Anatomia-em-Pixels-Mobile.html em um navegador que execute arquivos HTML locais. Cole a resposta em **Importar do ChatGPT** e toque em **Abrir na prévia**.
 4. Toque no horário de um rótulo para editar o texto. Salve um quadro em PNG ou exporte o projeto em JSON.
 
 A prévia no celular é silenciosa. O roteiro é uma nota de produção. Para alterar os desenhos e os movimentos, edite o código da cena no computador.
 
 ## Versão para computador
 
-Baixe [PixelDentro-PC.zip](./PixelDentro-PC.zip) e extraia o pacote com o código-fonte das duas versões. Abra Studio.html para editar. No Windows, Instalar.cmd pode copiar os arquivos para a pasta PixelDentro em Documentos.
+Baixe [Anatomia-em-Pixels-PC.zip](./Anatomia-em-Pixels-PC.zip) e extraia o pacote com o código-fonte das duas versões. Abra Studio.html para editar. No Windows, Instalar.cmd pode copiar os arquivos para a pasta Anatomia em Pixels em Documentos.
 
 Para gerar um MP4 com áudio, instale Python 3.10 ou superior, Node.js 22.19 ou superior e FFmpeg com ffprobe. Verifique se os comandos estão disponíveis no PATH. Salve o projeto como pedido.json na pasta de reel.py e execute os comandos nessa pasta.
 
