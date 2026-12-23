@@ -1,7 +1,5 @@
 # PixelDentro
 
-**Estúdio de pixel art educativa · Edição de Kami**
-
 Cria pequenos vídeos verticais sobre o corpo humano. Explora cinco cenas, acompanha a animação fotograma a fotograma e adapta os rótulos no telemóvel ou no computador.
 
 | Edição | Ficheiros | O que podes fazer |
